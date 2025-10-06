@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Gallery</title>
+   <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"> 
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+
+
+  <style>
+    /* Gallery Section */
+    .gallery-container {
+      padding: 60px 0;
+      background-color: var(--light);
+    }
+
+    .gallery-title {
+      text-align: center;
+      margin-bottom: 40px;
+      color: var(--dark);
+      font-family: "Playfair Display", serif;
+    }
+
+    .photo-card {
+      overflow: hidden;
+      position: relative;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: auto;
+      transition: 0.4s ease-in-out;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+      pointer-events: none;
+    
+    }
+
+    .image-protect {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .photo-card:hover {
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .photo-description {
+      padding: 15px;
+      text-align: center;
+      background-color: #fff;
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .photo-description h5 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    .photo-description p {
+      font-size: 14px;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    img {
+    pointer-events: none;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
+    /* Fullscreen Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      justify-content: center;
+      align-items: center;
+      cursor: zoom-out;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+      animation: zoomIn 0.3s ease-in-out;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Photo Gallery -->
+  <section class="gallery-container">
+    <div class="container">
+      <h2 class="gallery-title display-5 fw-bold">Our Photo Gallery</h2>
+      <div class="row g-4">
+
+        <!-- Each photo -->
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="photo-card" onclick="openLightbox('img/project-5.jpg')">
+
+                <div class="image-protect"></div>
+
+            <img src="img/project-5.jpg" alt="Gallery Image 1" class="img-fluid">
+            <div class="photo-description">
+              <h5>Elegant Lounge Chair</h5>
+              <p>A modern handmade chair crafted with premium wood finish.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="photo-card" onclick="openLightbox('img/project-5.jpg')">
+            <img src="img/project-5.jpg" alt="Gallery Image 2" class="img-fluid">
+            <div class="photo-description">
+              <h5>Classic Dining Table</h5>
+              <p>Spacious and timeless design perfect for family gatherings.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="photo-card" onclick="openLightbox('img/project-5.jpg')">
+            <img src="img/project-5.jpg" alt="Gallery Image 3" class="img-fluid">
+            <div class="photo-description">
+              <h5>Wooden Coffee Table</h5>
+              <p>Minimalist design with handcrafted detailing for a cozy look.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="photo-card" onclick="openLightbox('img/project-5.jpg')">
+            <img src="img/project-5.jpg" alt="Gallery Image 4" class="img-fluid">
+            <div class="photo-description">
+              <h5>Luxury Sofa Set</h5>
+              <p>Soft leather cushions with solid teak wood framing.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="photo-card" onclick="openLightbox('img/project-5.jpg')">
+            <img src="img/project-5.jpg" alt="Gallery Image 5" class="img-fluid">
+            <div class="photo-description">
+              <h5>Vintage Bookshelf</h5>
+              <p>A fine blend of artistry and functionality in every shelf.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="photo-card" onclick="openLightbox('img/project-5.jpg')">
+            <img src="img/project-5.jpg" alt="Gallery Image 6" class="img-fluid">
+            <div class="photo-description">
+              <h5>Handcrafted Lamp</h5>
+              <p>Perfect ambient lighting with artisanal wooden carving.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="photo-card" onclick="openLightbox('img/project-5.jpg')">
+            <img src="img/project-5.jpg" alt="Gallery Image 7" class="img-fluid">
+            <div class="photo-description">
+              <h5>Premium Bed Frame</h5>
+              <p>Designed for durability and luxury with smooth finishes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="photo-card" onclick="openLightbox('img/project-5.jpg')">
+            <img src="img/project-5.jpg" alt="Gallery Image 8" class="img-fluid">
+            <div class="photo-description">
+              <h5>Outdoor Garden Bench</h5>
+              <p>Weather-resistant and ideal for peaceful outdoor moments.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Fullscreen Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Full View">
+  </div>
+
+  <!-- JS for Lightbox -->
+  <script>
+    function openLightbox(imageSrc) {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      lightboxImg.src = imageSrc;
+      lightbox.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+
+    document.addEventListener('contextmenu', event => event.preventDefault());
+    document.addEventListener('dragstart', event => event.preventDefault());
+
+
+  </script>
+
+</body>
+</html>
